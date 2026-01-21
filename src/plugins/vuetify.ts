@@ -30,6 +30,27 @@ const vuetify = createVuetify({
           'border-radius': '8px',
         },
       },
+      dark: {
+        colors: {
+          primary: '#64B5F6', // 浅色主色
+          secondary: '#9E9E9E',
+          accent: '#424242',
+          error: '#FF5252',
+          info: '#2196F3',
+          success: '#4CAF50',
+          warning: '#FFC107',
+          background: '#121212',
+          surface: '#1E1E1E',
+          onPrimary: '#000000',
+          onSecondary: '#FFFFFF',
+          onBackground: '#FFFFFF',
+          onSurface: '#FFFFFF',
+        },
+        variables: {
+          'border-color': '#333333',
+          'border-radius': '8px',
+        },
+      },
     },
     // 启用Material Design 3
     variations: {
