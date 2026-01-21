@@ -310,6 +310,10 @@ const testimonials = [
   padding: var(--spacing-5xl) 0;
   background-color: var(--color-white);
   
+  :deep(.dark &) {
+    background-color: var(--color-bg-primary);
+  }
+  
   .hero-content {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -432,6 +436,14 @@ const testimonials = [
       box-shadow: var(--shadow-xl);
     }
     
+    :deep(.dark &) {
+      background-color: var(--color-card-bg);
+      
+      &:hover {
+        background-color: var(--color-card-hover-bg);
+      }
+    }
+    
     .feature-icon {
       width: 64px;
       height: 64px;
@@ -460,6 +472,10 @@ const testimonials = [
 .products {
   padding: var(--spacing-5xl) 0;
   background-color: var(--color-gray-50);
+  
+  :deep(.dark &) {
+    background-color: var(--color-bg-primary);
+  }
   
   .section-header {
     display: flex;
@@ -498,6 +514,14 @@ const testimonials = [
     &:hover {
       transform: translateY(-8px);
       box-shadow: var(--shadow-xl);
+    }
+    
+    :deep(.dark &) {
+      background-color: var(--color-card-bg);
+      
+      &:hover {
+        background-color: var(--color-card-hover-bg);
+      }
     }
     
     .product-image {
@@ -597,6 +621,14 @@ const testimonials = [
       box-shadow: var(--shadow-xl);
     }
     
+    :deep(.dark &) {
+      background-color: var(--color-card-bg);
+      
+      &:hover {
+        background-color: var(--color-card-hover-bg);
+      }
+    }
+    
     .case-image {
       img {
         width: 100%;
@@ -653,6 +685,10 @@ const testimonials = [
   padding: var(--spacing-5xl) 0;
   background-color: var(--color-gray-50);
   
+  :deep(.dark &) {
+    background-color: var(--color-bg-primary);
+  }
+  
   .section-header {
     text-align: center;
     margin-bottom: var(--spacing-4xl);
@@ -687,6 +723,14 @@ const testimonials = [
     &:hover {
       transform: translateY(-8px);
       box-shadow: var(--shadow-xl);
+    }
+    
+    :deep(.dark &) {
+      background-color: var(--color-card-bg);
+      
+      &:hover {
+        background-color: var(--color-card-hover-bg);
+      }
     }
     
     .testimonial-rating {

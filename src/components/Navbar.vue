@@ -34,6 +34,17 @@
         >
           {{ item.label }}
         </v-btn>
+        <!-- 主题切换按钮 -->
+        <v-btn
+          icon
+          color="onSurface"
+          @click="toggleTheme"
+          class="theme-toggle"
+          size="small"
+        >
+          <v-icon v-if="isDarkTheme">mdi-moon</v-icon>
+          <v-icon v-else>mdi-sunny</v-icon>
+        </v-btn>
       </v-toolbar-items>
     </v-container>
 
@@ -42,9 +53,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted, watch } from 'vue';
+import { useTheme } from 'vuetify';
 
 const scrolled = ref(false);
+const theme = useTheme();
+const isDarkTheme = ref(theme.current.value === 'dark');
 
 const navItems = [
   { path: '/', label: '首页' },
@@ -55,16 +69,52 @@ const navItems = [
   { path: '/contact', label: '联系方式' }
 ];
 
+const toggleTheme = () => {
+  const newTheme = isDarkTheme.value ? 'light' : 'dark';
+  theme.global.name.value = newTheme;
+  isDarkTheme.value = !isDarkTheme.value;
+  
+  // 更新HTML根元素的类，用于CSS变量切换
+  if (isDarkTheme.value) {
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
+  }
+  
+  // 保存主题偏好到localStorage
+  localStorage.setItem('theme', newTheme);
+};
+
 const handleScroll = () => {
   scrolled.value = window.scrollY > 10;
 };
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll);
+  
+  // 从localStorage加载主题偏好
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    theme.global.name.value = savedTheme;
+    isDarkTheme.value = savedTheme === 'dark';
+    if (isDarkTheme.value) {
+      document.documentElement.classList.add('dark');
+    }
+  }
 });
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
+});
+
+// 监听主题变化
+watch(() => theme.current.value, (newTheme) => {
+  isDarkTheme.value = newTheme === 'dark';
+  if (isDarkTheme.value) {
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
+  }
 });
 </script>
 
@@ -77,6 +127,11 @@ onUnmounted(() => {
   &.scrolled {
     border-bottom-color: rgba(0, 0, 0, 0.1);
     background-color: rgba(255, 255, 255, 0.98);
+  }
+  
+  :deep(.dark &.scrolled) {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(30, 30, 30, 0.98);
   }
 }
 
@@ -114,6 +169,16 @@ onUnmounted(() => {
   
   &.active {
     font-weight: 600;
+  }
+}
+
+.theme-toggle {
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+    
+    :deep(.dark &) {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+    }
   }
 }
 
